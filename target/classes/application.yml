@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: visitafrica-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/visitafrica
+    username: ${DB_USERNAME:visitafrica_user}
+    password: ${DB_PASSWORD:visitafrica_secret}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 3
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+        default_batch_fetch_size: 20
+        jdbc:
+          batch_size: 20
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain
+  servlet:
+    context-path: /
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:VisitAfricaSuperSecretKeyForJWTTokenGeneration2024PleaseChangeInProduction!}
+    expiration: 86400000        # 24 hours
+    refresh-expiration: 604800000  # 7 days
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.paneotech.visitafrica: INFO
+    org.springframework.security: WARN
+    org.hibernate: WARN
